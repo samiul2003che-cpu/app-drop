@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: app-drop
+    runtime: node
+    plan: starter
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/app
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATA_ROOT
+        value: /var/data
+      - key: MAX_UPLOAD_MB
+        value: "2048"
+    disk:
+      name: app-drop-storage
+      mountPath: /var/data
+      sizeGB: 5

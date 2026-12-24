@@ -24,13 +24,22 @@ Open `http://localhost:3000` in your browser. Click **Upload / Manage** (or go t
 | Environment variable | Default | Description |
 | :--- | :--- | :--- |
 | `PORT` | `3000` | Port the HTTP server listens on |
+| `DATA_ROOT` | *(project root)* | Base directory for both `data/` and `uploads/` (set to `/var/data` or `/data` on cloud hosts with a single persistent volume) |
 | `MAX_UPLOAD_MB` | `2048` | Maximum allowed file size per upload (in MB) |
 | `ADMIN_PASSWORD` | *(unset)* | Optional initial admin password; if omitted, you set it in the browser on first visit to `/admin` |
 
+## One-Click Deploy
+
+- **Render**: Open [`render.com/deploy?repo=https://github.com/samiul2003che-cpu/app-drop`](https://render.com/deploy?repo=https://github.com/samiul2003che-cpu/app-drop) (uses `render.yaml` with a persistent disk at `/var/data`).
+- **Railway**: Create a new project from `samiul2003che-cpu/app-drop` (uses `Dockerfile` + `railway.json`). Attach a volume mounted at `/data`.
+- **Docker / VPS**:
+  ```bash
+  docker build -t app-drop .
+  docker run -d -p 3000:3000 -v appdrop_data:/data --name app-drop app-drop
+  ```
+
 ## Data Storage
 
-- Uploaded app builds are saved in `uploads/`
-- Custom app icons are saved in `uploads/icons/`
-- Release metadata and app settings are stored atomically in `data/store.json`
-
-To deploy to a VPS, Render, Railway, Fly.io, or similar host, run `npm start` and attach a persistent volume for `data/` and `uploads/` so your uploaded builds survive restarts.
+- Uploaded app builds are saved in `<DATA_ROOT>/uploads/`
+- Custom app icons are saved in `<DATA_ROOT>/uploads/icons/`
+- Release metadata and app settings are stored atomically in `<DATA_ROOT>/data/store.json`

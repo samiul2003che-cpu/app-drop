@@ -11,9 +11,10 @@ const SESSION_TTL_MS = 1000 * 60 * 60 * 24 * 7; // 7 days
 const COOKIE_NAME = 'appdrop_session';
 
 const ROOT_DIR = __dirname;
+const DATA_ROOT = process.env.DATA_ROOT ? path.resolve(process.env.DATA_ROOT) : ROOT_DIR;
 const PUBLIC_DIR = path.join(ROOT_DIR, 'public');
-const DATA_DIR = path.join(ROOT_DIR, 'data');
-const UPLOADS_DIR = path.join(ROOT_DIR, 'uploads');
+const DATA_DIR = path.join(DATA_ROOT, 'data');
+const UPLOADS_DIR = path.join(DATA_ROOT, 'uploads');
 const ICONS_DIR = path.join(UPLOADS_DIR, 'icons');
 const STORE_PATH = path.join(DATA_DIR, 'store.json');
 const SESSIONS_PATH = path.join(DATA_DIR, 'sessions.json');
