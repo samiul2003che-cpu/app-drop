@@ -1,0 +1,11 @@
+{
+  "name": "Paperplane",
+  "publisher": "App Publisher",
+  "tagline": "Official downloads and updates straight from the developer.",
+  "description": "Download the latest version of this app directly. Every release includes version history, release notes, and verified download links hosted free on GitHub.",
+  "website": "",
+  "supportEmail": "",
+  "iconUrl": "./default-icon.jpg",
+  "repoOwner": "samiul2003che-cpu",
+  "repoName": "app-drop"
+}

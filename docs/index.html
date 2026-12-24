@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Paperplane — Official App Download</title>
+  <meta name="description" content="Download the latest official release directly from the developer with full version history and verified downloads.">
+  <meta name="theme-color" content="#1456d9">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="AppDrop">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="apple-touch-icon" href="./icon-192.png">
+  <link rel="icon" href="./default-icon.jpg" type="image/jpeg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#/" class="brand" id="nav-brand" data-route="/">
+        <img src="./default-icon.jpg" alt="App icon" class="brand-icon" id="header-app-icon">
+        <span class="brand-name" id="header-app-name">Paperplane</span>
+      </a>
+      <nav class="header-nav" aria-label="Primary navigation">
+        <a href="#/" class="nav-link" id="nav-download" data-route="/">Download</a>
+        <a href="#releases" class="nav-link" id="nav-releases">Releases</a>
+        <button type="button" class="btn btn-subtle btn-sm" id="nav-admin" data-route="/admin">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="17 8 12 3 7 8"/>
+            <line x1="12" y1="3" x2="12" y2="15"/>
+          </svg>
+          <span>Upload / Manage</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- PUBLIC VIEW -->
+    <section id="public-view" class="view">
+      <article class="hero-card">
+        <div class="hero-top">
+          <div class="app-icon-frame">
+            <img src="./default-icon.jpg" alt="App icon" id="hero-app-icon" class="hero-app-icon">
+          </div>
+          <div class="hero-info">
+            <div class="hero-eyebrow">
+              <span id="hero-publisher" class="publisher-name">App Publisher</span>
+              <span class="meta-dot" aria-hidden="true">·</span>
+              <span id="hero-platform" class="platform-label">Direct Release</span>
+              <span id="hero-channel-badge" class="badge badge-neutral hidden">Stable</span>
+            </div>
+            <h1 id="hero-app-name" class="hero-title">Paperplane</h1>
+            <p id="hero-tagline" class="hero-tagline">Official downloads and updates straight from the developer.</p>
+          </div>
+        </div>
+
+        <!-- Latest Release Actions -->
+        <div id="hero-release-actions" class="hero-actions hidden">
+          <a href="#" class="btn btn-primary btn-lg" id="btn-download-latest">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="7 10 12 15 17 10"/>
+              <line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            <span id="download-latest-label">Download Latest</span>
+          </a>
+          <button type="button" class="btn btn-secondary btn-lg" id="btn-copy-latest-link">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="18" cy="5" r="3"/>
+              <circle cx="6" cy="12" r="3"/>
+              <circle cx="18" cy="19" r="3"/>
+              <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/>
+              <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+            </svg>
+            <span id="share-latest-label">Copy link</span>
+          </button>
+        </div>
+
+        <!-- Empty State -->
+        <div id="hero-empty-state" class="empty-hero">
+          <div class="empty-copy">
+            <strong>No app build published yet.</strong>
+            <span>Upload your first release from the Admin page and visitors will be able to download it right here.</span>
+          </div>
+          <button type="button" class="btn btn-primary" id="btn-empty-upload" data-route="/admin">
+            Upload first release
+          </button>
+        </div>
+
+        <!-- Metadata Strip -->
+        <dl id="hero-meta-strip" class="meta-strip hidden">
+          <div class="meta-cell">
+            <dt>Version</dt>
+            <dd class="mono" id="meta-version">—</dd>
+          </div>
+          <div class="meta-cell">
+            <dt>File size</dt>
+            <dd class="mono" id="meta-size">—</dd>
+          </div>
+          <div class="meta-cell">
+            <dt>Released</dt>
+            <dd id="meta-date">—</dd>
+          </div>
+          <div class="meta-cell">
+            <dt>Downloads</dt>
+            <dd class="mono" id="meta-downloads">0</dd>
+          </div>
+        </dl>
+      </article>
+
+      <!-- About & Latest Notes Grid -->
+      <div class="content-grid">
+        <section class="surface-card" id="whats-new-section">
+          <div class="section-head">
+            <h2>What’s new</h2>
+            <span class="mono muted-text" id="whats-new-version">Latest</span>
+          </div>
+          <div id="whats-new-body" class="prose-notes">
+            <p class="muted-text">Release notes will appear here after you publish your first build.</p>
+          </div>
+          <div id="verify-checksum-box" class="checksum-box hidden">
+            <div class="checksum-head">
+              <span class="checksum-title">SHA-256 checksum</span>
+              <button type="button" class="text-btn" id="btn-copy-checksum">Copy</button>
+            </div>
+            <code id="latest-checksum" class="checksum-value mono"></code>
+          </div>
+        </section>
+
+        <aside class="surface-card" id="about-section">
+          <div class="section-head">
+            <h2>About this app</h2>
+          </div>
+          <p id="about-description" class="about-text">
+            Download the latest version of this app directly. Every release includes version history, release notes, and verified download links hosted free on GitHub.
+          </p>
+          <div id="about-links" class="about-links"></div>
+        </aside>
+      </div>
+
+      <!-- Release History -->
+      <section class="surface-card releases-section" id="releases">
+        <div class="section-head releases-head">
+          <div>
+            <h2>Release history</h2>
+            <p class="section-sub" id="release-count-label">All published versions</p>
+          </div>
+          <div class="filter-controls hidden" id="platform-filter-wrap">
+            <label for="platform-filter" class="sr-only">Filter by platform</label>
+            <select id="platform-filter" class="input select-sm">
+              <option value="all">All platforms</option>
+            </select>
+          </div>
+        </div>
+        <div id="releases-list" class="releases-list">
+          <p class="muted-text empty-list-msg">No releases uploaded yet.</p>
+        </div>
+      </section>
+    </section>
+
+    <!-- ADMIN VIEW -->
+    <section id="admin-view" class="view hidden">
+      <!-- Auth Gate (GitHub Token stored locally on this phone/browser) -->
+      <div id="auth-gate" class="auth-card surface-card hidden">
+        <div class="auth-header">
+          <h1 class="auth-title">Connect GitHub to upload</h1>
+          <p class="muted-text">Sign in with a free GitHub token saved only on this device. No credit card or server needed.</p>
+        </div>
+
+        <form id="auth-form" class="form-stack">
+          <div class="field">
+            <label for="auth-token">GitHub Personal Access Token</label>
+            <input type="password" id="auth-token" class="input mono" placeholder="github_pat_..." required autocomplete="off">
+            <span class="field-hint">
+              Create a free fine-grained token at
+              <a href="https://github.com/settings/tokens?type=beta" target="_blank" rel="noopener noreferrer" class="dropzone-link">GitHub Token Settings</a>
+              → select repository <strong id="token-repo-hint">app-drop</strong> → set <strong>Contents: Read and write</strong>.
+            </span>
+          </div>
+          <div id="auth-error" class="form-error hidden" role="alert"></div>
+          <button type="submit" class="btn btn-primary btn-lg" id="auth-submit-btn">Connect &amp; open uploader</button>
+        </form>
+        <div class="auth-footer">
+          <a href="#/" class="text-link" data-route="/">← Back to download page</a>
+        </div>
+      </div>
+
+      <!-- Authenticated Dashboard -->
+      <div id="admin-dashboard" class="hidden">
+        <div class="admin-topbar">
+          <div>
+            <h1 class="admin-title">Manage App</h1>
+            <p class="muted-text">Upload new builds and updates directly to free GitHub Releases (up to 2 GB per file).</p>
+          </div>
+          <div class="admin-topbar-actions">
+            <button type="button" class="btn btn-subtle btn-sm hidden" id="btn-install-app">Install app</button>
+            <a href="#/" class="btn btn-secondary btn-sm" data-route="/">View public page</a>
+            <button type="button" class="btn btn-subtle btn-sm" id="btn-logout">Sign out</button>
+          </div>
+        </div>
+
+        <div class="tabs" role="tablist" aria-label="Admin sections">
+          <button type="button" class="tab active" role="tab" aria-selected="true" id="tab-upload" data-tab="upload">Upload Release</button>
+          <button type="button" class="tab" role="tab" aria-selected="false" id="tab-manage" data-tab="manage">
+            Releases <span class="tab-count" id="admin-release-count">0</span>
+          </button>
+          <button type="button" class="tab" role="tab" aria-selected="false" id="tab-settings" data-tab="settings">App Settings</button>
+        </div>
+
+        <!-- TAB: Upload Release -->
+        <div id="panel-upload" class="tab-panel">
+          <div class="surface-card">
+            <div class="section-head">
+              <div>
+                <h2>Publish a new release</h2>
+                <p class="section-sub">Upload your initial app or an updated version. Visitors automatically see the newest Stable release.</p>
+              </div>
+            </div>
+
+            <form id="upload-form" class="form-stack">
+              <div class="dropzone" id="file-dropzone" tabindex="0" role="button" aria-label="Choose or drop app file">
+                <input type="file" id="release-file-input" class="sr-only" accept=".apk,.aab,.ipa,.exe,.msi,.msix,.dmg,.pkg,.zip,.tar.gz,.tgz,.appimage,.deb,.rpm,.bin,application/octet-stream">
+                <div id="dropzone-empty" class="dropzone-content">
+                  <div class="dropzone-icon" aria-hidden="true">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                      <polyline points="17 8 12 3 7 8"/>
+                      <line x1="12" y1="3" x2="12" y2="15"/>
+                    </svg>
+                  </div>
+                  <p class="dropzone-primary"><span class="dropzone-link">Tap to choose</span> or drop your app file</p>
+                  <p class="dropzone-hint">Works from phone Files/Drive or desktop — APK, EXE, DMG, IPA, ZIP (up to 2 GB)</p>
+                </div>
+                <div id="dropzone-selected" class="dropzone-selected hidden">
+                  <div class="selected-file-info">
+                    <strong id="selected-file-name" class="mono"></strong>
+                    <span id="selected-file-meta" class="muted-text"></span>
+                  </div>
+                  <button type="button" class="btn btn-subtle btn-sm" id="btn-clear-file">Remove</button>
+                </div>
+              </div>
+
+              <div class="form-row-3">
+                <div class="field">
+                  <label for="release-version">Version number</label>
+                  <input type="text" id="release-version" class="input mono" placeholder="e.g. 1.0.0" required>
+                </div>
+                <div class="field">
+                  <label for="release-platform">Platform</label>
+                  <select id="release-platform" class="input">
+                    <option value="Android">Android</option>
+                    <option value="Windows">Windows</option>
+                    <option value="macOS">macOS</option>
+                    <option value="Linux">Linux</option>
+                    <option value="iOS">iOS</option>
+                    <option value="Archive">Archive</option>
+                    <option value="Universal">Universal</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="release-channel">Channel</label>
+                  <select id="release-channel" class="input">
+                    <option value="Stable">Stable</option>
+                    <option value="Beta">Beta</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="release-notes">Release notes</label>
+                <textarea id="release-notes" class="input textarea" rows="5" placeholder="- Added offline mode&#10;- Improved startup speed&#10;- Fixed login crash on older devices"></textarea>
+                <span class="field-hint">Tip: start lines with <code>- </code> for bullet points.</span>
+              </div>
+
+              <!-- Progress Bar -->
+              <div id="upload-progress-wrap" class="progress-wrap hidden">
+                <div class="progress-top">
+                  <span id="upload-progress-label">Uploading to GitHub…</span>
+                  <span class="mono" id="upload-progress-pct">0%</span>
+                </div>
+                <div class="progress-track">
+                  <div id="upload-progress-bar" class="progress-bar" style="width: 0%;"></div>
+                </div>
+                <button type="button" class="text-btn" id="btn-cancel-upload">Cancel upload</button>
+              </div>
+
+              <div id="upload-error" class="form-error hidden" role="alert"></div>
+
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary btn-lg" id="btn-publish-release">Publish release</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- TAB: Manage Releases -->
+        <div id="panel-manage" class="tab-panel hidden">
+          <div class="surface-card">
+            <div class="section-head">
+              <div>
+                <h2>Published releases</h2>
+                <p class="section-sub">Edit release notes, switch between Stable/Beta, or remove outdated builds.</p>
+              </div>
+            </div>
+            <div id="admin-releases-list" class="admin-releases-list">
+              <p class="muted-text empty-list-msg">No releases uploaded yet.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB: App Settings -->
+        <div id="panel-settings" class="tab-panel hidden">
+          <div class="settings-grid">
+            <div class="surface-card">
+              <div class="section-head">
+                <div>
+                  <h2>App details</h2>
+                  <p class="section-sub">Changes are saved directly to <code>docs/app-config.json</code> and update your live site in ~30 seconds.</p>
+                </div>
+              </div>
+
+              <form id="settings-form" class="form-stack">
+                <div class="form-row-2">
+                  <div class="field">
+                    <label for="setting-name">App name</label>
+                    <input type="text" id="setting-name" class="input" required maxlength="80">
+                  </div>
+                  <div class="field">
+                    <label for="setting-publisher">Publisher / Developer</label>
+                    <input type="text" id="setting-publisher" class="input" maxlength="80">
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="setting-tagline">Tagline</label>
+                  <input type="text" id="setting-tagline" class="input" maxlength="180">
+                </div>
+                <div class="field">
+                  <label for="setting-description">Description</label>
+                  <textarea id="setting-description" class="input textarea" rows="4" maxlength="3000"></textarea>
+                </div>
+                <div class="form-row-2">
+                  <div class="field">
+                    <label for="setting-website">Website URL (optional)</label>
+                    <input type="url" id="setting-website" class="input" placeholder="https://example.com">
+                  </div>
+                  <div class="field">
+                    <label for="setting-email">Support email (optional)</label>
+                    <input type="email" id="setting-email" class="input" placeholder="support@example.com">
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="setting-icon-url">Icon URL (optional)</label>
+                  <input type="text" id="setting-icon-url" class="input" placeholder="./default-icon.jpg">
+                </div>
+                <div id="settings-error" class="form-error hidden" role="alert"></div>
+                <div class="form-actions">
+                  <button type="submit" class="btn btn-primary" id="btn-save-settings">Save changes</button>
+                </div>
+              </form>
+            </div>
+
+            <div class="surface-card">
+              <div class="section-head">
+                <h2>Hosting &amp; security</h2>
+              </div>
+              <p class="about-text">
+                Your website is hosted free on <strong>GitHub Pages</strong> and your app files are stored permanently on <strong>GitHub Releases</strong> (up to 2 GB per file).
+              </p>
+              <p class="about-text">
+                Your GitHub token is stored only in this browser/phone and is never shared with anyone else.
+              </p>
+              <div class="form-actions">
+                <button type="button" class="btn btn-secondary" id="btn-forget-token">Forget token on this device</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span id="footer-copy">© 2026 Paperplane</span>
+      <span class="muted-text" id="footer-stats"></span>
+    </div>
+  </footer>
+
+  <!-- Edit Release Modal -->
+  <div id="edit-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="edit-modal-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="edit-modal-title">Edit release</h3>
+        <button type="button" class="icon-close" id="edit-modal-close" aria-label="Close">×</button>
+      </div>
+      <form id="edit-release-form" class="form-stack">
+        <input type="hidden" id="edit-release-id">
+        <div class="form-row-3">
+          <div class="field">
+            <label for="edit-version">Version</label>
+            <input type="text" id="edit-version" class="input mono" required>
+          </div>
+          <div class="field">
+            <label for="edit-platform">Platform</label>
+            <select id="edit-platform" class="input">
+              <option value="Android">Android</option>
+              <option value="Windows">Windows</option>
+              <option value="macOS">macOS</option>
+              <option value="Linux">Linux</option>
+              <option value="iOS">iOS</option>
+              <option value="Archive">Archive</option>
+              <option value="Universal">Universal</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="edit-channel">Channel</label>
+            <select id="edit-channel" class="input">
+              <option value="Stable">Stable</option>
+              <option value="Beta">Beta</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="edit-notes">Release notes</label>
+          <textarea id="edit-notes" class="input textarea" rows="5"></textarea>
+        </div>
+        <div id="edit-error" class="form-error hidden" role="alert"></div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-subtle" id="edit-modal-cancel">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="edit-modal-save">Save release</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Confirm Delete Modal -->
+  <div id="delete-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="delete-modal-title">
+    <div class="modal-card modal-sm">
+      <div class="modal-head">
+        <h3 id="delete-modal-title">Delete release?</h3>
+        <button type="button" class="icon-close" id="delete-modal-close" aria-label="Close">×</button>
+      </div>
+      <p class="modal-body-text" id="delete-modal-text">This will permanently remove this release and its uploaded file from GitHub Releases.</p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-subtle" id="delete-modal-cancel">Cancel</button>
+        <button type="button" class="btn btn-danger" id="delete-modal-confirm">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Admin Bottom Navigation -->
+  <nav id="mobile-admin-nav" class="mobile-admin-nav hidden" aria-label="Mobile admin navigation">
+    <button type="button" class="mobile-nav-btn active" data-tab="upload" id="mobile-tab-upload">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+        <polyline points="17 8 12 3 7 8"/>
+        <line x1="12" y1="3" x2="12" y2="15"/>
+      </svg>
+      <span>Upload</span>
+    </button>
+    <button type="button" class="mobile-nav-btn" data-tab="manage" id="mobile-tab-manage">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3" y="4" width="18" height="4" rx="1"/>
+        <rect x="3" y="10" width="18" height="4" rx="1"/>
+        <rect x="3" y="16" width="18" height="4" rx="1"/>
+      </svg>
+      <span>Releases</span>
+      <span class="mobile-nav-badge" id="mobile-release-count">0</span>
+    </button>
+    <button type="button" class="mobile-nav-btn" data-tab="settings" id="mobile-tab-settings">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="3"/>
+        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+      </svg>
+      <span>Settings</span>
+    </button>
+    <a href="#/" class="mobile-nav-btn" data-route="/" id="mobile-tab-site">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+        <polyline points="15 3 21 3 21 9"/>
+        <line x1="10" y1="14" x2="21" y2="3"/>
+      </svg>
+      <span>Site</span>
+    </a>
+  </nav>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
