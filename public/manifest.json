@@ -1,0 +1,45 @@
+{
+  "name": "AppDrop — App Release Manager",
+  "short_name": "AppDrop",
+  "description": "Upload, update, and share your app releases directly from your phone.",
+  "start_url": "/admin",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f6f6f3",
+  "theme_color": "#1456d9",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Upload Release",
+      "short_name": "Upload",
+      "url": "/admin?tab=upload",
+      "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Manage Releases",
+      "short_name": "Releases",
+      "url": "/admin?tab=manage",
+      "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Download Page",
+      "short_name": "Site",
+      "url": "/",
+      "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }]
+    }
+  ]
+}

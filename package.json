@@ -1,0 +1,21 @@
+{
+  "name": "app-drop",
+  "version": "1.0.0",
+  "description": "Self-hosted app distribution website for uploading, updating, and downloading app releases.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "keywords": [
+    "app-distribution",
+    "releases",
+    "apk",
+    "download"
+  ],
+  "type": "commonjs",
+  "dependencies": {
+    "express": "^5.1.0",
+    "multer": "^2.0.0"
+  }
+}
